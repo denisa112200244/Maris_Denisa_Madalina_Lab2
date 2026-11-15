@@ -130,6 +130,9 @@ public class RegisterModel : PageModel
                 _context.Member.Add(Member);
                 await _context.SaveChangesAsync();
                 _logger.LogInformation("User created a new account with password.");
+                await _userManager.AddToRoleAsync(user, "User");
+
+                var role = await _userManager.AddToRoleAsync(user, "User");
 
                 var userId = await _userManager.GetUserIdAsync(user);
                 var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);

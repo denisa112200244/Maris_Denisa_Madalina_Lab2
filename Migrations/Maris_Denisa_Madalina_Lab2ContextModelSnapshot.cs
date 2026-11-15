@@ -14,7 +14,7 @@ namespace Maris_Denisa_Madalina_Lab2.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.13");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
 
             modelBuilder.Entity("Maris_Denisa_Madalina_Lab2.Models.Author", b =>
                 {
@@ -55,6 +55,7 @@ namespace Maris_Denisa_Madalina_Lab2.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasMaxLength(150)
                         .HasColumnType("TEXT");
 
                     b.HasKey("ID");
@@ -133,6 +134,7 @@ namespace Maris_Denisa_Madalina_Lab2.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Adress")
+                        .HasMaxLength(70)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
@@ -140,9 +142,11 @@ namespace Maris_Denisa_Madalina_Lab2.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("FirstName")
+                        .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("LastName")
+                        .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Phone")

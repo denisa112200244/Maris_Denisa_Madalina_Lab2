@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Maris_Denisa_Madalina_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Maris_Denisa_Madalina_Lab2.Pages.BookPages;
 
+[Authorize(Roles = "Admin")]
 public class DeleteModel : PageModel
 {
     private readonly Maris_Denisa_Madalina_Lab2Context _context;
