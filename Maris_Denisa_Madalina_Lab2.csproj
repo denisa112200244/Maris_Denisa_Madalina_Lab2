@@ -35,5 +35,10 @@
     </PackageReference>
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
   </ItemGroup>
-
+	<ItemGroup>
+		<Compile Remove="MarisDenisaLab7\**" />
+		<Content Remove="MarisDenisaLab7\**" />
+		<EmbeddedResource Remove="MarisDenisaLab7\**" />
+		<None Remove="MarisDenisaLab7\**" />
+	</ItemGroup>
 </Project>
