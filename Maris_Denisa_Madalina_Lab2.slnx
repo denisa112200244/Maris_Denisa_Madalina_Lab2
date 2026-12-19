@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="MarisDenisaLab7/MarisDenisaLab7.csproj" />
   <Project Path="Maris_Denisa_Madalina_Lab2.csproj" />
+  <Project Path="ShoppingListAPI/ShoppingListAPI.csproj" />
 </Solution>

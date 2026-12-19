@@ -40,5 +40,9 @@
 		<Content Remove="MarisDenisaLab7\**" />
 		<EmbeddedResource Remove="MarisDenisaLab7\**" />
 		<None Remove="MarisDenisaLab7\**" />
+	    <Compile Remove="ShoppingListAPI\**" />
+        <Content Remove="ShoppingListAPI\**" />
+        <EmbeddedResource Remove="ShoppingListAPI\**" />
+        <None Remove="ShoppingListAPI\**" />
 	</ItemGroup>
 </Project>
