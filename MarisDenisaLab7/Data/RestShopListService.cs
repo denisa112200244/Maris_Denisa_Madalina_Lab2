@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Json;
+﻿using System.Net;
+using System.Net.Http.Json;
 using MarisDenisaLab7.Models;
 
 namespace MarisDenisaLab7.Data;
@@ -18,7 +19,7 @@ public class RestShopListService : IShopListService
         return await client.GetFromJsonAsync<List<ShopList>>("api/shoplists") ?? [];
     }
 
-    // GET api/shoplists/search?text=... → listele care contin textul
+    // GET api/shoplists/search?text=... → listele care contin textul (Sarcina 1)
     public async Task<List<ShopList>> SearchShopListsAsync(string text)
     {
         return await client.GetFromJsonAsync<List<ShopList>>(
@@ -31,6 +32,10 @@ public class RestShopListService : IShopListService
         HttpResponseMessage response = slist.ID == 0
             ? await client.PostAsJsonAsync("api/shoplists", slist)
             : await client.PutAsJsonAsync($"api/shoplists/{slist.ID}", slist);
+
+        // Sarcina 2: descriere duplicata → 409 Conflict
+        if (response.StatusCode == HttpStatusCode.Conflict)
+            throw new InvalidOperationException("Există deja o listă cu această descriere.");
 
         response.EnsureSuccessStatusCode();
     }

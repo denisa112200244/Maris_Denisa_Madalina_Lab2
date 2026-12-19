@@ -23,7 +23,7 @@ public class ShopListsController : ControllerBase
         return await _context.ShopList.ToListAsync();
     }
 
-    // GET: api/ShopLists/search?text=lapte
+    // GET: api/ShopLists/search?text=lapte   (Sarcina 1)
     [HttpGet("search")]
     public async Task<ActionResult<IEnumerable<ShopList>>> SearchShopLists(string? text)
     {
@@ -34,6 +34,7 @@ public class ShopListsController : ControllerBase
             .Where(s => s.Description.Contains(text))
             .ToListAsync();
     }
+
     // GET: api/ShopLists/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ShopList>> GetShopList(int id)
@@ -49,12 +50,18 @@ public class ShopListsController : ControllerBase
     }
 
     // PUT: api/ShopLists/5
-    [HttpPut("{id}")]
+    [HttpPut("{id:int}")]
     public async Task<IActionResult> PutShopList(int id, ShopList shopList)
     {
         if (id != shopList.ID)
         {
             return BadRequest();
+        }
+
+        // Sarcina 2: alta lista cu aceeasi descriere → 409 Conflict
+        if (await _context.ShopList.AnyAsync(s => s.ID != id && s.Description == shopList.Description))
+        {
+            return Conflict("Există deja o listă cu această descriere.");
         }
 
         _context.Entry(shopList).State = EntityState.Modified;
@@ -79,6 +86,12 @@ public class ShopListsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ShopList>> PostShopList(ShopList shopList)
     {
+        // Sarcina 2: exista deja o lista cu aceeasi descriere → 409 Conflict
+        if (await _context.ShopList.AnyAsync(s => s.Description == shopList.Description))
+        {
+            return Conflict("Există deja o listă cu această descriere.");
+        }
+
         _context.ShopList.Add(shopList);
         await _context.SaveChangesAsync();
 
@@ -86,7 +99,7 @@ public class ShopListsController : ControllerBase
     }
 
     // DELETE: api/ShopLists/5
-    [HttpDelete("{id}")]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteShopList(int id)
     {
         var shopList = await _context.ShopList.FindAsync(id);

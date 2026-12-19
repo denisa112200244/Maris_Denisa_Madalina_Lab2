@@ -44,6 +44,11 @@ public partial class ListPage : ContentPage, IQueryAttributable
             await DisplayAlertAsync("Eroare",
                 $"Lista nu a putut fi salvată: {ex.Message}", "OK");
         }
+        catch (InvalidOperationException ex)
+        {
+            // Sarcina 2: descriere duplicata
+            await DisplayAlertAsync("Descriere duplicată", ex.Message, "OK");
+        }
     }
 
     async void OnDeleteButtonClicked(object? sender, EventArgs e)

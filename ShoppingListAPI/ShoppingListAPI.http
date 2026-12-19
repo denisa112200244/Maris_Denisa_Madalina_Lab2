@@ -9,7 +9,7 @@ POST {{ShoppingListAPI_HostAddress}}/api/shoplists
 Content-Type: application/json
 
 {
-  "description": "Cadouri de Crăciun",
+  "description": "Fructe și legume",
   "date": "2026-12-19T10:00:00"
 }
 
