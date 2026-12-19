@@ -49,6 +49,18 @@ public partial class ListEntryPage : ContentPage
     {
         await LoadShopListsAsync();
     }
+    // Sarcina 3: tragerea in jos reincarca listele de pe server
+    async void OnRefreshing(object? sender, EventArgs e)
+    {
+        try
+        {
+            await LoadShopListsAsync();
+        }
+        finally
+        {
+            refreshView.IsRefreshing = false;
+        }
+    }
 
     async void OnShopListAddedClicked(object? sender, EventArgs e)
     {
