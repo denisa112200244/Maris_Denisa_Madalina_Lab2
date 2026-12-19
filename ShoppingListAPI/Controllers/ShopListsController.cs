@@ -23,8 +23,19 @@ public class ShopListsController : ControllerBase
         return await _context.ShopList.ToListAsync();
     }
 
+    // GET: api/ShopLists/search?text=lapte
+    [HttpGet("search")]
+    public async Task<ActionResult<IEnumerable<ShopList>>> SearchShopLists(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return await _context.ShopList.ToListAsync();
+
+        return await _context.ShopList
+            .Where(s => s.Description.Contains(text))
+            .ToListAsync();
+    }
     // GET: api/ShopLists/5
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<ActionResult<ShopList>> GetShopList(int id)
     {
         var shopList = await _context.ShopList.FindAsync(id);

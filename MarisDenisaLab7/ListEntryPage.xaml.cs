@@ -5,21 +5,49 @@ namespace MarisDenisaLab7;
 
 public partial class ListEntryPage : ContentPage
 {
-    readonly ShoppingListDatabase database;
+    readonly IShopListService service;
 
-    public ListEntryPage(ShoppingListDatabase database)
+    public ListEntryPage(IShopListService service)
     {
         InitializeComponent();
-        this.database = database;
+        this.service = service;
     }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        collectionView.ItemsSource = await database.SearchShopListsAsync(searchBar.Text ?? string.Empty);
+        await LoadShopListsAsync();
     }
+
+    // incarca toate listele sau doar cele care contin textul cautat
+    async Task LoadShopListsAsync()
+    {
+        if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+        {
+            await DisplayAlertAsync("Fără conexiune",
+                "Verificați conexiunea la internet.", "OK");
+            return;
+        }
+
+        try
+        {
+            string text = searchBar.Text ?? string.Empty;
+
+            collectionView.ItemsSource = string.IsNullOrWhiteSpace(text)
+                ? await service.GetShopListsAsync()
+                : await service.SearchShopListsAsync(text);
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlertAsync("Eroare",
+                $"Listele nu au putut fi încărcate: {ex.Message}", "OK");
+        }
+    }
+
+    // Sarcina 1: cautarea se face pe server
     async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
     {
-        collectionView.ItemsSource = await database.SearchShopListsAsync(e.NewTextValue ?? string.Empty);
+        await LoadShopListsAsync();
     }
 
     async void OnShopListAddedClicked(object? sender, EventArgs e)
